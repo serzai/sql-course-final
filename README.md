@@ -64,7 +64,7 @@ sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo apt update
 sudo apt install -y postgresql-17 postgresql-client-17 libpq-dev
 
-git clone https://github.com/serzai/sql-course-final.git
+git clone --branch codespaces-superset https://github.com/serzai/sql-course-final.git
 cd sql-course-final
 sh superset-demo/start.sh
 ```

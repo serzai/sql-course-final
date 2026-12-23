@@ -29,7 +29,7 @@ fi
 
 export PGHOST="$runtime" PGPORT=54982 PGDATABASE=postgres
 unset PGUSER PGPASSWORD PGSERVICE PGSERVICEFILE PGOPTIONS PGPASSFILE PGHOSTADDR
-"$pg_bin/pg_ctl" -D "$runtime/postgres" -l "$runtime/postgres.log" -o "-c listen_addresses='' -k '$runtime' -p $PGPORT" -w start
+"$pg_bin/pg_ctl" -D "$runtime/postgres" -l "$runtime/postgres.log" -o "-c listen_addresses='' -c timezone=Europe/Moscow -k '$runtime' -p $PGPORT" -w start
 trap '"$pg_bin/pg_ctl" -D "$runtime/postgres" -m fast -w stop' EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
