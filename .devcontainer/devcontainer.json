@@ -1,0 +1,14 @@
+{
+  "name": "SQL · Apache Superset",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-trixie",
+  "remoteUser": "vscode",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql-17 && cd superset-demo && python3.12 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+  "postStartCommand": "sh .devcontainer/start.sh",
+  "forwardPorts": [8088],
+  "portsAttributes": {
+    "8088": {
+      "label": "Apache Superset",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}

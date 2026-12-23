@@ -1,0 +1,8 @@
+<script>
+  if (window.frameElement?.id === 'superset') {
+    const url = new URL(location.href)
+    const hideNavigation = 4
+    url.searchParams.set('uiConfig', hideNavigation)
+    history.replaceState(history.state, '', url)
+  }
+</script>
