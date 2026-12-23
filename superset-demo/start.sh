@@ -35,7 +35,10 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 
 if [ -z "$("$pg_bin/psql" -XAt -c "select to_regclass('receipt_analysis.bank_transactions')")" ]; then
-    "$pg_bin/pg_restore" --single-transaction --no-owner --no-privileges -d postgres ../bank_receipts.dump
+    "$pg_bin/psql" -Xq -v ON_ERROR_STOP=1 -f ../schema.sql
+fi
+if [ -z "$("$pg_bin/psql" -XAt -c "select 1 from receipt_analysis.bank_transactions limit 1")" ]; then
+    "$pg_bin/psql" -Xq -v ON_ERROR_STOP=1 -f ../seed.sql > /dev/null
 fi
 
 export SUPERSET_HOME="$runtime" SUPERSET_CONFIG_PATH="$root/superset_config.py" FLASK_APP=superset

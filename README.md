@@ -2,6 +2,13 @@
 
 Зайцев Сергей, БПМИ242 · Финальная работа по курсу «Язык SQL»
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/serzai/sql-course-final/tree/codespaces-superset)
+
+Войдите в GitHub, нажмите кнопку и выберите **Create codespace**. При первом запуске установка займёт несколько минут. PostgreSQL и Superset запустятся автоматически.
+
+Если дашборд не открылся, перейдите на вкладку **Ports** и откройте ссылку у порта **8088**. Войдите в Superset с логином `admin` и паролем `admin`. Оставьте порт приватным (**Private**).
+
+После работы остановите окружение на [странице Codespaces](https://github.com/codespaces). Там же можно снова запустить его и вернуться к сохранённым графикам и запросам.
 
 [Отчёт в PDF](report.pdf) · [Запуск на Linux](#запуск-на-linux) · [Модель данных](#концептуальная-модель) · [Шесть запросов](#результаты-запросов)
 
@@ -64,14 +71,14 @@ sh superset-demo/start.sh
 
 Откройте [127.0.0.1:8088/demo/](http://127.0.0.1:8088/demo/). Логин и пароль для локальной демонстрации — `admin` / `admin`. Чтобы остановить приложение, нажмите **Ctrl+C**.
 
-Запускайте [скрипт](superset-demo/start.sh) от обычного пользователя. При первом запуске он установит зависимости в `.venv`, создаст отдельный экземпляр PostgreSQL и восстановит [учебную базу](bank_receipts.dump). Данные и настройки сохраняются в `superset-demo/.runtime`. При следующем запуске достаточно повторить последнюю команду.
+Запускайте [скрипт](superset-demo/start.sh) от обычного пользователя. При первом запуске он установит зависимости в `.venv`, создаст отдельный экземпляр PostgreSQL и загрузит [схему](schema.sql) и [тестовые данные](seed.sql). Данные и настройки сохраняются в `superset-demo/.runtime`. При следующем запуске достаточно повторить последнюю команду.
 
 Чтобы включить светлую тему, как на скриншотах, откройте «Датасеты» и выберите **Light** в меню темы справа вверху.
 
 <details>
 <summary>Как запустить запросы в psql без Superset</summary>
 
-Для работы только с SQL достаточно PostgreSQL 17. Команды ниже рассчитаны на локальный кластер Ubuntu `17/main` и запускаются из корня проекта. Для восстановления нужна новая база.
+Для работы только с SQL достаточно PostgreSQL 17. Команды ниже рассчитаны на локальный кластер Ubuntu `17/main` и запускаются из корня проекта. Если у вас есть файл `bank_receipts.dump` из архива работы, восстановите его в новую базу.
 
 ```bash
 sudo systemctl start postgresql@17-main
@@ -79,9 +86,10 @@ sudo -u postgres createdb --cluster 17/main bank_receipts_demo
 sudo -u postgres pg_restore --cluster 17/main --exit-on-error --no-owner --no-privileges -d bank_receipts_demo < bank_receipts.dump
 ```
 
-Второй способ — создать базу из [схемы](schema.sql) и [тестовых данных](seed.sql).
+Если вы скачали репозиторий с GitHub, создайте базу из [схемы](schema.sql) и [тестовых данных](seed.sql).
 
 ```bash
+sudo systemctl start postgresql@17-main
 sudo -u postgres createdb --cluster 17/main bank_receipts_from_sql
 sudo -u postgres psql --cluster 17/main -X -v ON_ERROR_STOP=1 -d bank_receipts_from_sql < schema.sql
 sudo -u postgres psql --cluster 17/main -X -v ON_ERROR_STOP=1 -d bank_receipts_from_sql < seed.sql
@@ -90,7 +98,7 @@ sudo -u postgres psql --cluster 17/main -X -v ON_ERROR_STOP=1 -d bank_receipts_f
 Чтобы выполнить [все шесть запросов](queries/), укажите имя выбранной базы в первой строке. Границы месяца заданы по московскому времени.
 
 ```bash
-db=bank_receipts_demo
+db=bank_receipts_from_sql
 for file in queries/*.sql; do
     echo "$file"
     sudo -u postgres psql --cluster 17/main -X -v ON_ERROR_STOP=1 -P pager=off -d "$db" -c "set time zone 'Europe/Moscow'" -f - < "$file" || break

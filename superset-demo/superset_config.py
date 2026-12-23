@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from superset.config import THEME_DEFAULT, THEME_DARK
 
@@ -16,6 +17,10 @@ SECRET_KEY = (runtime / "secret").read_text()
 SQLALCHEMY_DATABASE_URI = f"sqlite:///{runtime / 'superset.db'}"
 TALISMAN_ENABLED = False
 WTF_CSRF_ENABLED = True
+if os.getenv("CODESPACE_NAME"):
+    ENABLE_PROXY_FIX = True
+    PROXY_FIX_CONFIG = {"x_for": 0, "x_proto": 1, "x_host": 1, "x_port": 0, "x_prefix": 0}
+    SESSION_COOKIE_SECURE = True
 FILTER_STATE_CACHE_CONFIG = {"CACHE_TYPE": "SimpleCache"}
 EXPLORE_FORM_DATA_CACHE_CONFIG = {"CACHE_TYPE": "SimpleCache"}
 BABEL_DEFAULT_LOCALE = "ru"
