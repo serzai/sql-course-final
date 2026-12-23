@@ -4,7 +4,7 @@
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/serzai/sql-course-final/tree/codespaces-superset)
 
-Войдите в GitHub, нажмите кнопку и выберите **Create codespace**. При первом запуске установка займёт несколько минут. PostgreSQL и Superset запустятся автоматически.
+Войдите в GitHub, нажмите кнопку и выберите **Create codespace**. При первом запуске установка займёт несколько минут. PostgreSQL и Superset запустятся автоматически. Команда `sh superset-demo/start.sh` нужна только для локального запуска.
 
 Если дашборд не открылся, перейдите на вкладку **Ports** и откройте ссылку у порта **8088**. Войдите в Superset с логином `admin` и паролем `admin`. Оставьте порт приватным (**Private**).
 
@@ -30,7 +30,7 @@
 <details>
 <summary><strong>Графики</strong></summary>
 
-В списке видно, на каких данных построен каждый график и на какие дашборды он добавлен. Чтобы построить свой график, нажмите **+ Chart** и выберите датасет.
+В списке видно, на каких данных построен каждый график и на какие дашборды он добавлен. Чтобы построить свой график, нажмите **+ Диаграмма** и выберите датасет.
 
 [![Графики и таблицы с названиями датасетов и дашбордов](media/charts.jpg)](media/charts.jpg)
 
@@ -39,7 +39,7 @@
 <details>
 <summary><strong>Дашборды</strong></summary>
 
-Откройте «Анализ покупок и возвратов», чтобы посмотреть готовый дашборд, или нажмите **+ Dashboard**, чтобы собрать свой из сохранённых графиков.
+Откройте «Анализ покупок и возвратов», чтобы посмотреть готовый дашборд, или нажмите **+ Дашборд**, чтобы собрать свой из сохранённых графиков.
 
 [![Список дашбордов и кнопка создания нового дашборда](media/dashboards.jpg)](media/dashboards.jpg)
 
@@ -59,7 +59,7 @@
 
 ```bash
 sudo apt update
-sudo apt install -y git postgresql-common python3.12-venv python3.12-dev build-essential libssl-dev libffi-dev
+sudo apt install -y git curl postgresql-common python3.12-venv python3.12-dev build-essential libssl-dev libffi-dev
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo apt update
 sudo apt install -y postgresql-17 postgresql-client-17 libpq-dev
@@ -72,8 +72,6 @@ sh superset-demo/start.sh
 Откройте [127.0.0.1:8088/demo/](http://127.0.0.1:8088/demo/). Логин и пароль для локальной демонстрации — `admin` / `admin`. Чтобы остановить приложение, нажмите **Ctrl+C**.
 
 Запускайте [скрипт](superset-demo/start.sh) от обычного пользователя. При первом запуске он установит зависимости в `.venv`, создаст отдельный экземпляр PostgreSQL и загрузит [схему](schema.sql) и [тестовые данные](seed.sql). Данные и настройки сохраняются в `superset-demo/.runtime`. При следующем запуске достаточно повторить последнюю команду.
-
-Чтобы включить светлую тему, как на скриншотах, откройте «Датасеты» и выберите **Light** в меню темы справа вверху.
 
 <details>
 <summary>Как запустить запросы в psql без Superset</summary>

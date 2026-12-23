@@ -4,6 +4,7 @@ from pathlib import Path
 
 from flask import Response, abort, redirect, render_template_string, request, url_for
 from flask_login import current_user
+from jinja2 import ChoiceLoader, FileSystemLoader
 from sqlalchemy import inspect
 from sqlalchemy.engine import URL
 from superset.app import create_app
@@ -11,6 +12,7 @@ from superset.extensions import db, security_manager
 
 root = Path(__file__).parent
 app = create_app()
+app.jinja_loader = ChoiceLoader([FileSystemLoader(root / "templates"), app.jinja_loader])
 allowed_hosts = {"127.0.0.1:8088", "localhost:8088"}
 origin = "http://127.0.0.1:8088"
 if os.getenv("CODESPACE_NAME"):
@@ -162,10 +164,7 @@ def check_host():
 
 @app.get("/hse-sql.svg")
 def logo():
-    svg = (root / "hse-sql.svg").read_text()
-    if request.args.get("dark") == "1":
-        svg = svg.replace("#102D69", "#ffffff").replace('fill="white"', 'fill="#102D69"')
-    return Response(svg, mimetype="image/svg+xml")
+    return Response((root / "hse-sql.svg").read_text(), mimetype="image/svg+xml")
 
 
 @app.get("/demo/")

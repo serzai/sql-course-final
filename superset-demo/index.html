@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>ВШЭ SQL</title>
   <style>
     * { box-sizing: border-box; }
@@ -19,16 +20,14 @@
 </head>
 <body class="{{ 'workspace' if view != 'overview' else '' }}">
   <nav aria-label="Разделы">
-    {% if view == 'overview' %}
     <img src="/hse-sql.svg" height="36" alt="ВШЭ SQL" style="align-self:center">
-    {% endif %}
     {% for key, label in [('overview', 'Обзор'), ('datasets', 'Датасеты'), ('charts', 'Графики'), ('dashboards', 'Дашборды'), ('sql', 'SQL Lab')] %}
     <a href="?view={{ key }}" {% if view == key %}aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
     <a href="/logout/" style="margin-left:auto">Выйти</a>
   </nav>
   <main>
-    <iframe title="Superset" src="{{ src }}"></iframe>
+    <iframe id="superset" title="Superset" src="{{ src }}"></iframe>
   </main>
 </body>
 </html>
